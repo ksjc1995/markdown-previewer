@@ -1,5 +1,6 @@
 import React from 'react';
-import marked from 'marked';
+import { marked } from 'marked';
+import DOMPurify from 'dompurify';
 import Title from '../../components/Title/Title';
 import Aux from '../../hoc/Aux';
 
@@ -15,7 +16,8 @@ const preview = (props) => {
     }
 
     const createmarkUp =  () => {
-      return  {__html: marked(props.data,{sanitize:true})}
+      // marked no longer has a sanitize option; DOMPurify removes script-capable HTML
+      return  {__html: DOMPurify.sanitize(marked.parse(props.data))}
     }
 
     return (
